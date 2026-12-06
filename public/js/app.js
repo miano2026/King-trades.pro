@@ -15,11 +15,7 @@ async function init() {
     appId = config.appId || "";
   } catch {}
   $("connectBtn").addEventListener("click", () => {
-    if (!appId) {
-      alert("Deriv account sign-in is not ready yet. The owner must register a Deriv OAuth app and add its App ID to the hosting environment first.");
-      return;
-    }
-    window.location.href = "/auth/deriv";
+    alert("Deriv account connection is not enabled yet. The OAuth app registration and secure production token storage must be completed first. Your password and API token are never requested here.");
   });
   $("marketSelect").addEventListener("change", e => selectMarket(e.target.value));
   document.querySelectorAll(".market-row").forEach(btn => btn.addEventListener("click", () => selectMarket(btn.dataset.symbol)));
