@@ -5,6 +5,12 @@ const history = Object.fromEntries(symbols.map(s => [s, []]));
 const latest = {};
 let selected = "R_10";
 let socket;
+let reconnectTimer = null;
+let connectTimeout = null;
+let reconnectDelay = 1500;
+let activeSubscription = null;
+let activeHistoryRequest = 0;
+let requestCounter = 10;
 let chartMode = "line";
 let tickTotal = 0;
 let appId = "";
@@ -50,33 +56,119 @@ async function init() {
 }
 
 function connectFeed() {
+  if (reconnectTimer) { clearTimeout(reconnectTimer); reconnectTimer = null; }
+  if (connectTimeout) { clearTimeout(connectTimeout); connectTimeout = null; }
   try {
-    socket = new WebSocket("wss://api.derivws.com/trading/v1/options/ws/public");
-    socket.addEventListener("open", () => {
+    $("feedDot").classList.remove("on");
+    $("feedLabel").textContent = "Connecting to Deriv public data…";
+    const ws = new WebSocket("wss://api.derivws.com/trading/v1/options/ws/public");
+    socket = ws;
+
+    connectTimeout = setTimeout(() => {
+      if (ws.readyState === WebSocket.CONNECTING) {
+        $("feedLabel").textContent = "Connection timed out · retrying…";
+        ws.close();
+      }
+    }, 12000);
+
+    ws.addEventListener("open", () => {
+      if (connectTimeout) { clearTimeout(connectTimeout); connectTimeout = null; }
+      reconnectDelay = 1500;
       $("feedDot").classList.add("on");
-      $("feedLabel").textContent = "Market feed connected";
-      $("chartEmpty").style.display = "none";
-      symbols.forEach((symbol, index) => setTimeout(() => socket?.readyState === 1 && socket.send(JSON.stringify({ticks: symbol, subscribe: 1})), index * 180));
+      $("feedLabel").textContent = "Connected · loading recent prices…";
+      loadMarket(selected);
     });
-    socket.addEventListener("message", event => {
+
+    ws.addEventListener("message", event => {
       let data;
       try { data = JSON.parse(event.data); } catch { return; }
-      if (data.error) { $("chartEmpty").style.display = "grid"; $("chartEmpty").textContent = data.error.message || "Market feed error"; return; }
-      if (data.tick) handleTick(data.tick);
+      if (data.error) {
+        $("feedLabel").textContent = "Market data error · " + (data.error.message || "try again");
+        $("chartEmpty").style.display = "grid";
+        $("chartEmpty").textContent = data.error.message || "Deriv returned a market data error.";
+        return;
+      }
+      if (data.msg_type === "history" && data.history && data.req_id === activeHistoryRequest) {
+        const prices = data.history.prices || [];
+        const times = data.history.times || [];
+        history[selected] = prices.map((price, i) => ({
+          quote: Number(price),
+          epoch: Number(times[i]) || Date.now() / 1000
+        })).filter(point => Number.isFinite(point.quote)).slice(-100);
+        if (history[selected].length) {
+          const last = history[selected][history[selected].length - 1];
+          latest[selected] = last;
+          $("feedLabel").textContent = "Live market feed connected";
+          $("chartEmpty").style.display = "none";
+          $("latestQuote").textContent = formatQuote(last.quote);
+          $("chartPrice").textContent = formatQuote(last.quote);
+          $("quoteTime").textContent = new Date(last.epoch * 1000).toLocaleTimeString();
+          drawChart();
+          updateDigitStats();
+        }
+      }
+      if (data.msg_type === "tick" && data.tick) {
+        if (data.subscription?.id) activeSubscription = data.subscription.id;
+        handleTick(data.tick);
+      }
     });
-    socket.addEventListener("close", () => {
+
+    ws.addEventListener("close", () => {
+      if (ws !== socket) return;
+      if (connectTimeout) { clearTimeout(connectTimeout); connectTimeout = null; }
+      activeSubscription = null;
       $("feedDot").classList.remove("on");
-      $("feedLabel").textContent = "Market feed offline";
+      $("feedLabel").textContent = "Feed disconnected · reconnecting…";
       $("chartEmpty").style.display = "grid";
-      $("chartEmpty").textContent = "Market feed disconnected. Refresh to reconnect.";
+      $("chartEmpty").textContent = "Reconnecting to live market data…";
+      scheduleFeedReconnect();
     });
-    socket.addEventListener("error", () => {
+
+    ws.addEventListener("error", () => {
+      if (ws !== socket) return;
       $("feedDot").classList.remove("on");
-      $("feedLabel").textContent = "Feed connection issue";
+      $("feedLabel").textContent = "Connection issue · retrying…";
     });
   } catch {
-    $("feedLabel").textContent = "Feed unavailable";
+    $("feedLabel").textContent = "Feed unavailable · retrying…";
+    scheduleFeedReconnect();
   }
+}
+
+function scheduleFeedReconnect() {
+  if (reconnectTimer) return;
+  const delay = reconnectDelay;
+  reconnectDelay = Math.min(reconnectDelay * 2, 20000);
+  reconnectTimer = setTimeout(() => {
+    reconnectTimer = null;
+    connectFeed();
+  }, delay);
+}
+
+function loadMarket(symbol) {
+  if (!socket || socket.readyState !== WebSocket.OPEN) return;
+  if (activeSubscription) {
+    socket.send(JSON.stringify({forget: activeSubscription}));
+    activeSubscription = null;
+  }
+  history[symbol] = [];
+  $("chartEmpty").style.display = "grid";
+  $("chartEmpty").textContent = "Loading recent " + labels[symbol] + " prices…";
+  $("feedLabel").textContent = "Loading " + labels[symbol] + " market data…";
+  const historyReq = ++requestCounter;
+  activeHistoryRequest = historyReq;
+  socket.send(JSON.stringify({
+    ticks_history: symbol,
+    count: 100,
+    end: "latest",
+    style: "ticks",
+    req_id: historyReq
+  }));
+  socket.send(JSON.stringify({
+    ticks: symbol,
+    subscribe: 1,
+    req_id: ++requestCounter
+  }));
 }
 
 function handleTick(tick) {
@@ -117,6 +209,7 @@ function selectMarket(symbol) {
   $("quoteTime").textContent = item ? new Date(item.epoch*1000).toLocaleTimeString() : "Waiting for market feed";
   drawChart();
   updateDigitStats();
+  if (socket && socket.readyState === WebSocket.OPEN) loadMarket(symbol);
 }
 function resizeChart() {
   const canvas = $("priceChart");
