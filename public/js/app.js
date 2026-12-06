@@ -15,9 +15,24 @@ async function init() {
     const config = await fetch("/api/config", {cache:"no-store"}).then(r => r.json());
     appId = config.appId || "";
   } catch {}
-  $("connectBtn").addEventListener("click", () => {
-    alert("Deriv account connection is not enabled yet. The OAuth app registration and secure production token storage must be completed first. Your password and API token are never requested here.");
+  $("connectBtn").addEventListener("click", async () => {
+    const connected = $("connectBtn").dataset.connected === "true";
+    if (connected) {
+      await fetch("/api/disconnect", {method:"POST"});
+      updateAccountUI({connected:false});
+    } else {
+      window.location.href = "/auth/deriv";
+    }
   });
+  await refreshAccountState();
+  const params = new URLSearchParams(window.location.search);
+  if (params.get("deriv") === "connected") {
+    await refreshAccountState();
+    history.replaceState({}, "", window.location.pathname);
+  } else if (params.get("deriv") === "error") {
+    alert("Deriv connection was not completed. Please try again and approve the requested permissions.");
+    history.replaceState({}, "", window.location.pathname);
+  }
   $("marketSelect").addEventListener("change", e => selectMarket(e.target.value));
   document.querySelectorAll(".market-row").forEach(btn => btn.addEventListener("click", () => selectMarket(btn.dataset.symbol)));
   document.querySelectorAll(".chart-toggle").forEach(btn => btn.addEventListener("click", () => {
@@ -206,4 +221,29 @@ function processPaperTick(item) {
     " · Final digit " + digit + " · " + (test.contract === "over" ? "Over " : "Under ") +
     test.barrier + " · " + test.duration + " ticks · Practice stake $" + test.stake.toFixed(2) +
     ". No payout or profit is calculated; this was not a real trade.";
+}
+
+
+async function refreshAccountState() {
+  try {
+    const response = await fetch("/api/session", {cache:"no-store"});
+    const data = await response.json();
+    updateAccountUI(data);
+  } catch {
+    updateAccountUI({connected:false});
+  }
+}
+function updateAccountUI(data) {
+  const connected = Boolean(data.connected);
+  $("connectBtn").textContent = connected ? "Disconnect Deriv" : "Connect Deriv";
+  $("connectBtn").dataset.connected = String(connected);
+  $("accountState").textContent = connected ? "Deriv connected" : "Not connected";
+  $("accountValue").textContent = connected ? "Connected" : "Not linked";
+  const mini = document.querySelector(".account-mini small");
+  if (mini) {
+    const first = data.accounts && data.accounts[0];
+    mini.textContent = connected
+      ? (first?.loginId ? "Account " + first.loginId : "Authorised · account data loading")
+      : "Connect your Deriv account";
+  }
 }
