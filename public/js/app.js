@@ -33,13 +33,12 @@ async function init() {
   updateRisk();
   resizeChart();
   window.addEventListener("resize", resizeChart);
-  if (appId) connectFeed();
-  else $("chartEmpty").textContent = "Add your Deriv App ID in hosting settings to start the public feed.";
+  connectFeed();
 }
 
 function connectFeed() {
   try {
-    socket = new WebSocket(`wss://api.derivws.com/trading/v1/options/ws/public?app_id=${encodeURIComponent(appId)}`);
+    socket = new WebSocket("wss://api.derivws.com/trading/v1/options/ws/public");
     socket.addEventListener("open", () => {
       $("feedDot").classList.add("on");
       $("feedLabel").textContent = "Market feed connected";
