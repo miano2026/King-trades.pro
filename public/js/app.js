@@ -7,7 +7,8 @@ let selected = "R_10";
 let socket;
 let chartMode = "line";
 let tickTotal = 0;
-let appId = "";\nlet paperTest = null;
+let appId = "";
+let paperTest = null;
 
 async function init() {
   try {
