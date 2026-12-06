@@ -130,8 +130,25 @@ function drawChart() {
     ctx.strokeStyle="#35e0cf";ctx.lineWidth=2;ctx.stroke();
     const last=xy[xy.length-1];ctx.fillStyle="#35e0cf";ctx.beginPath();ctx.arc(last.x,last.y,3,0,Math.PI*2);ctx.fill();
   } else {
-    const step = w/Math.max(points.length,30), candleW=Math.max(2,step*.58);
-    xy.forEach((p,i)=>{const prev=xy[Math.max(0,i-1)];const up=points[i].quote>=points[Math.max(0,i-1)].quote;ctx.strokeStyle=up?"#4fdb9b":"#ff7185";ctx.fillStyle=ctx.strokeStyle;ctx.beginPath();ctx.moveTo(p.x,p.y-5);ctx.lineTo(p.x,p.y+5);ctx.stroke();ctx.fillRect(p.x-candleW/2,Math.min(p.y,prev.y),candleW,Math.max(2,Math.abs(p.y-prev.y)));});
+    // Build true OHLC candles from 10-second tick buckets.
+    const buckets = new Map();
+    points.forEach(point => {
+      const key = Math.floor(point.epoch / 10);
+      const candle = buckets.get(key);
+      if (!candle) buckets.set(key, {open:point.quote,high:point.quote,low:point.quote,close:point.quote});
+      else { candle.high=Math.max(candle.high,point.quote); candle.low=Math.min(candle.low,point.quote); candle.close=point.quote; }
+    });
+    const candles = Array.from(buckets.values());
+    const lo = Math.min(...candles.map(c=>c.low)), hi = Math.max(...candles.map(c=>c.high));
+    const range = hi-lo || 1, step = w/Math.max(candles.length,1), candleW=Math.max(2,step*.58);
+    candles.forEach((c,i) => {
+      const x=(i+.5)*step, y=v=>h-12-((v-lo)/range)*(h-24);
+      const rising=c.close>=c.open, color=rising?"#4fdb9b":"#ff7185";
+      ctx.strokeStyle=color;ctx.fillStyle=color;ctx.lineWidth=1;
+      ctx.beginPath();ctx.moveTo(x,y(c.high));ctx.lineTo(x,y(c.low));ctx.stroke();
+      const top=Math.min(y(c.open),y(c.close)), body=Math.max(2,Math.abs(y(c.open)-y(c.close)));
+      ctx.fillRect(x-candleW/2,top,candleW,body);
+    });
   }
 }
 function updateDigitStats() {
