@@ -3,91 +3,121 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#07111f">
-  <meta name="description" content="KINGTRADES — Deriv synthetic market analysis dashboard.">
-  <title>KINGTRADES | Market Intelligence</title>
+  <meta name="theme-color" content="#07111b">
+  <meta name="description" content="KINGTRADES PRO — Deriv synthetic market intelligence and trading workspace.">
+  <title>KINGTRADES PRO | Trading Workspace</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="/css/style.css">
 </head>
 <body>
-  <div class="shell">
-    <aside class="sidebar">
-      <a class="brand" href="/"><span class="brand-mark">K</span><span>KING<span class="accent">TRADES</span><small>MARKET INTELLIGENCE</small></span></a>
-      <div class="side-label">WORKSPACE</div>
-      <a class="nav active" href="#overview"><span>◫</span> Overview</a>
-      <a class="nav" href="#markets"><span>⌁</span> Market watch</a>
-      <a class="nav" href="#analysis"><span>⌗</span> Digit analyser</a>
-      <a class="nav" href="#risk"><span>◈</span> Risk manager</a>
-      <div class="side-bottom">
-        <div class="side-label">ACCOUNT</div>
-        <div class="account-mini"><span class="status-dot"></span><span><b id="accountState">Not connected</b><small>Connect your Deriv account</small></span></div>
-        <button class="outline-btn full" id="connectBtn">Connect Deriv</button>
-        <p class="tiny muted">Secure sign-in is being configured. Never share your Deriv password or token.</p>
+<div class="app-shell">
+  <aside class="sidebar">
+    <a class="brand" href="#overview" aria-label="KINGTRADES home">
+      <span class="brand-mark">K<span>✦</span></span>
+      <span class="brand-copy">KINGTRADES<small>PRO TRADING SUITE</small></span>
+    </a>
+    <div class="sidebar-caption">WORKSPACE</div>
+    <nav class="primary-nav" aria-label="Main navigation">
+      <a class="nav active" href="#overview"><span class="nav-icon">⌂</span> Overview</a>
+      <a class="nav" href="#markets"><span class="nav-icon">⌁</span> Live markets</a>
+      <a class="nav" href="#strategy"><span class="nav-icon">◈</span> Strategy lab</a>
+      <a class="nav" href="#analysis"><span class="nav-icon">▦</span> Digit analyser</a>
+      <a class="nav" href="#risk"><span class="nav-icon">◇</span> Risk manager</a>
+      <a class="nav" href="#bot-studio"><span class="nav-icon">⌘</span> Bot studio</a>
+      <a class="nav" href="#ai-analyst"><span class="nav-icon">✧</span> AI analyst</a>
+      <a class="nav" href="#journal"><span class="nav-icon">▤</span> Paper journal</a>
+    </nav>
+    <div class="sidebar-bottom">
+      <div class="connection-card">
+        <div class="connection-top"><span class="connection-light"></span><span>DERIV ACCOUNT</span></div>
+        <strong id="accountState">Not connected</strong>
+        <p>Connect securely through Deriv authorisation.</p>
+        <button class="connect-button full" id="connectBtn">Connect Deriv <span>↗</span></button>
       </div>
-    </aside>
+      <div class="sidebar-foot"><span class="shield">◆</span> Never share your password or API token.</div>
+    </div>
+  </aside>
 
-    <main class="main" id="overview">
-      <header class="topbar">
-        <div><div class="eyebrow">KINGTRADES PRO · SYNTHETIC MARKETS</div><h1>Trading terminal</h1></div>
-        <div class="top-actions"><span class="feed-state"><i id="feedDot"></i><span id="feedLabel">Market feed offline</span></span><button class="avatar">KT</button></div>
-      </header>
+  <main class="main-content" id="overview">
+    <header class="topbar">
+      <div class="mobile-brand"><span class="brand-mark small-mark">K<span>✦</span></span><b>KINGTRADES <i>PRO</i></b></div>
+      <div class="page-heading"><div class="eyebrow">YOUR COMMAND CENTRE <span class="eyebrow-line"></span></div><h1>Trading workspace</h1></div>
+      <div class="topbar-right">
+        <div class="feed-pill"><i id="feedDot"></i><span id="feedLabel">Market feed offline</span></div>
+        <div class="top-date">SYNTHETIC MARKETS <b>●</b></div>
+        <div class="avatar">KT</div>
+      </div>
+    </header>
 
-      <section class="welcome">
-        <div><div class="eyebrow turquoise">YOUR MARKET. YOUR DISCIPLINE.</div><h2>Your markets. <span>One workspace.</span></h2><p>Live synthetic markets, technical views and intelligent trading tools in one place.</p></div>
-        <div class="welcome-chip"><span class="pulse"></span> LIVE MARKET MONITOR</div>
-      </section>
+    <section class="hero-banner">
+      <div class="hero-copy">
+        <div class="hero-kicker"><span class="hero-star">✦</span> KINGTRADES PRO TERMINAL</div>
+        <h2>Trade with clarity.<br><em>Stay in control.</em></h2>
+        <p>Market intelligence, practice tools and risk planning — brought together in one workspace.</p>
+        <a class="hero-link" href="#markets">Explore live markets <span>→</span></a>
+      </div>
+      <div class="hero-art" aria-hidden="true">
+        <div class="orbit orbit-one"></div><div class="orbit orbit-two"></div>
+        <div class="hero-chart"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
+        <div class="hero-glow"></div><div class="hero-mark">K<span>✦</span></div>
+      </div>
+      <div class="hero-status"><span class="status-pulse"></span> MARKET MONITOR <b>ACTIVE</b></div>
+    </section>
 
-      <section class="stats-grid">
-        <article class="stat-card"><div class="stat-head">SELECTED MARKET <span>◎</span></div><div class="stat-value" id="selectedMarket">Volatility 10</div><div class="stat-foot">Synthetic index</div></article>
-        <article class="stat-card"><div class="stat-head">LATEST QUOTE <span>↗</span></div><div class="stat-value mono" id="latestQuote">—</div><div class="stat-foot" id="quoteTime">Waiting for market feed</div></article>
-        <article class="stat-card"><div class="stat-head">LAST DIGIT <span>#</span></div><div class="stat-value digit" id="lastDigit">—</div><div class="stat-foot">From latest displayed tick</div></article>
-        <article class="stat-card"><div class="stat-head">ACCOUNT <span>◉</span></div><div class="stat-value account-value" id="accountValue">Not linked</div><div class="stat-foot">No account data accessed</div></article>
-      </section>
+    <section class="section-heading"><div><div class="eyebrow">MARKET SNAPSHOT</div><h2>At a glance</h2></div><span class="section-note">Updates when public market data arrives</span></section>
+    <section class="stats-grid">
+      <article class="stat-card"><div class="stat-label">SELECTED MARKET <span>◉</span></div><div class="stat-value" id="selectedMarket">Volatility 10</div><div class="stat-meta"><i class="meta-dot"></i> Synthetic index</div></article>
+      <article class="stat-card"><div class="stat-label">LATEST QUOTE <span>↗</span></div><div class="stat-value mono" id="latestQuote">—</div><div class="stat-meta" id="quoteTime">Waiting for market feed</div></article>
+      <article class="stat-card"><div class="stat-label">LAST DIGIT <span>#</span></div><div class="stat-value digit-value" id="lastDigit">—</div><div class="stat-meta">Latest displayed tick</div></article>
+      <article class="stat-card"><div class="stat-label">ACCOUNT STATUS <span>◈</span></div><div class="stat-value account-value" id="accountValue">Not linked</div><div class="stat-meta">Secure authorisation status</div></article>
+    </section>
 
-      <section class="content-grid">
-        <article class="panel chart-panel" id="markets">
-          <div class="panel-head"><div><div class="eyebrow">LIVE MARKET</div><h3>Price movement</h3></div><div class="chart-tools"><select id="marketSelect" aria-label="Select synthetic market"><option value="R_10">Volatility 10</option><option value="R_25">Volatility 25</option><option value="R_50">Volatility 50</option><option value="R_75">Volatility 75</option><option value="R_100">Volatility 100</option></select><button class="chart-toggle active" data-mode="line">Line</button><button class="chart-toggle" data-mode="candle">Candle</button></div></div>
-          <div class="chart-summary"><strong id="chartPrice">—</strong><span id="chartChange">Waiting for ticks</span></div>
-          <div class="chart-wrap"><canvas id="priceChart" aria-label="Synthetic index price chart"></canvas><div class="chart-empty" id="chartEmpty">Connecting to public market data…</div></div>
-          <div class="chart-footer"><span>LIVE TICKS</span><span id="tickCount">0 updates</span><span>DEMO / ANALYSIS VIEW</span></div>
-        </article>
-
-        <article class="panel market-panel">
-          <div class="panel-head"><div><div class="eyebrow">QUICK ACCESS</div><h3>Market watch</h3></div><span class="live-tag">● LIVE</span></div>
-          <div class="market-list" id="marketList">
-            <button class="market-row selected" data-symbol="R_10"><span><b>Volatility 10</b><small>R_10 · Synthetic</small></span><strong>—</strong></button>
-            <button class="market-row" data-symbol="R_25"><span><b>Volatility 25</b><small>R_25 · Synthetic</small></span><strong>—</strong></button>
-            <button class="market-row" data-symbol="R_50"><span><b>Volatility 50</b><small>R_50 · Synthetic</small></span><strong>—</strong></button>
-            <button class="market-row" data-symbol="R_75"><span><b>Volatility 75</b><small>R_75 · Synthetic</small></span><strong>—</strong></button>
-            <button class="market-row" data-symbol="R_100"><span><b>Volatility 100</b><small>R_100 · Synthetic</small></span><strong>—</strong></button>
-          </div>
-        </article>
-      </section>
-
-
-      <section class="panel strategy-panel" id="strategy">
-        <div class="panel-head"><div><div class="eyebrow">PRACTICE WORKSPACE</div><h3>Strategy Lab</h3></div><span class="soft-tag">Paper trading only</span></div>
-        <p class="strategy-note">Test a simple digit contract against incoming live ticks. No Deriv account connection, real orders or real money are used.</p>
-        <div class="strategy-fields">
-          <label>Contract<select id="paperContract"><option value="over">Over</option><option value="under">Under</option></select></label>
-          <label>Barrier digit<input id="paperBarrier" type="number" min="0" max="9" step="1" value="5"></label>
-          <label>Duration (ticks)<input id="paperDuration" type="number" min="1" max="100" step="1" value="5"></label>
-          <label>Practice stake (USD)<input id="paperStake" type="number" min="0.35" max="10000" step="0.01" value="1"></label>
+    <section class="section-heading market-heading" id="markets"><div><div class="eyebrow">REAL-TIME DATA</div><h2>Market overview</h2></div><span class="live-indicator"><i></i> PUBLIC FEED</span></section>
+    <section class="market-layout">
+      <article class="panel chart-panel">
+        <div class="panel-heading"><div><div class="panel-kicker">PRICE ACTION</div><h3>Live price chart</h3></div><div class="chart-controls"><label class="market-select-wrap"><span>MARKET</span><select id="marketSelect" aria-label="Select synthetic market"><option value="R_10">Volatility 10</option><option value="R_25">Volatility 25</option><option value="R_50">Volatility 50</option><option value="R_75">Volatility 75</option><option value="R_100">Volatility 100</option></select></label><div class="chart-switch"><button class="chart-toggle active" data-mode="line">Line</button><button class="chart-toggle" data-mode="candle">Candles</button></div></div></div>
+        <div class="chart-price-row"><div><div class="chart-price-label">CURRENT QUOTE</div><strong id="chartPrice">—</strong></div><span class="chart-change" id="chartChange">Waiting for ticks</span></div>
+        <div class="chart-wrap"><canvas id="priceChart" aria-label="Synthetic index price chart"></canvas><div class="chart-empty" id="chartEmpty">Connecting to public market data…</div></div>
+        <div class="chart-bottom"><span><i class="chart-live-dot"></i> LIVE TICKS</span><span id="tickCount">0 updates</span><span>STREAMING MARKET VIEW</span></div>
+      </article>
+      <article class="panel watch-panel">
+        <div class="panel-heading"><div><div class="panel-kicker">QUICK SELECT</div><h3>Market watchlist</h3></div><span class="watch-count">05 MARKETS</span></div>
+        <div class="market-list" id="marketList">
+          <button class="market-row selected" data-symbol="R_10"><span class="market-symbol"><b>Volatility 10</b><small>R_10 <i>·</i> Synthetic</small></span><strong>—</strong><span class="row-arrow">›</span></button>
+          <button class="market-row" data-symbol="R_25"><span class="market-symbol"><b>Volatility 25</b><small>R_25 <i>·</i> Synthetic</small></span><strong>—</strong><span class="row-arrow">›</span></button>
+          <button class="market-row" data-symbol="R_50"><span class="market-symbol"><b>Volatility 50</b><small>R_50 <i>·</i> Synthetic</small></span><strong>—</strong><span class="row-arrow">›</span></button>
+          <button class="market-row" data-symbol="R_75"><span class="market-symbol"><b>Volatility 75</b><small>R_75 <i>·</i> Synthetic</small></span><strong>—</strong><span class="row-arrow">›</span></button>
+          <button class="market-row" data-symbol="R_100"><span class="market-symbol"><b>Volatility 100</b><small>R_100 <i>·</i> Synthetic</small></span><strong>—</strong><span class="row-arrow">›</span></button>
         </div>
-        <div class="strategy-actions"><button class="outline-btn" id="paperStart">Start paper test</button><span class="paper-state" id="paperState">Ready · waiting for your test</span></div>
-        <div class="paper-result" id="paperResult" aria-live="polite">Your result will appear here after the selected number of new ticks.</div>
-      </section>
+        <div class="watch-foot"><span>↗</span> Select a market to load its chart and tick analysis.</div>
+      </article>
+    </section>
 
-      <section class="bottom-grid">
-        <article class="panel" id="analysis"><div class="panel-head"><div><div class="eyebrow">MARKET OBSERVATIONS</div><h3>Digit analyser</h3></div><span class="soft-tag">Descriptive</span></div><div class="digit-row" id="digitStats"><span>Collecting ticks to calculate digit distribution…</span></div><p class="insight" id="insightText">The analyser will describe recent digit frequencies after market ticks arrive. Frequencies do not predict the next result.</p></article>
-        <article class="panel" id="risk"><div class="panel-head"><div><div class="eyebrow">CAPITAL PROTECTION</div><h3>Risk manager</h3></div><span class="soft-tag">Planner only</span></div><div class="risk-fields"><label>Practice balance (USD)<input id="balanceInput" type="number" min="0" step="0.01" value="20"></label><label>Risk per idea (%)<input id="riskInput" type="number" min="0.1" max="100" step="0.1" value="1"></label></div><div class="risk-result"><span>Illustrative risk amount</span><strong id="riskAmount">$0.20</strong></div><p class="tiny muted">This calculator does not place trades or guarantee a safe stake.</p></article>
-      </section>
-      <footer>© 2026 KINGTRADES · Independent third-party project · Not affiliated with Deriv.</footer>
-    </main>
-  </div>
-  <script src="/js/app.js" defer></script>
-  <script src="/js/modules.js" defer></script>
+    <section class="section-heading"><div><div class="eyebrow">TOOLS & INTELLIGENCE</div><h2>Your trading toolkit</h2></div><span class="section-note">Analysis and practice tools</span></section>
+    <section class="panel strategy-panel" id="strategy">
+      <div class="panel-heading"><div><div class="panel-kicker">PRACTICE WORKSPACE</div><h3>Strategy lab</h3></div><span class="status-tag amber">PAPER TRADING ONLY</span></div>
+      <p class="panel-description">Test a digit contract against incoming live ticks in a simulated environment. No real orders or money are used.</p>
+      <div class="strategy-fields">
+        <label>CONTRACT<select id="paperContract"><option value="over">Over</option><option value="under">Under</option></select></label>
+        <label>BARRIER DIGIT<input id="paperBarrier" type="number" min="0" max="9" step="1" value="5"></label>
+        <label>DURATION (TICKS)<input id="paperDuration" type="number" min="1" max="100" step="1" value="5"></label>
+        <label>PRACTICE STAKE (USD)<input id="paperStake" type="number" min="0.35" max="10000" step="0.01" value="1"></label>
+      </div>
+      <div class="strategy-actions"><button class="primary-button" id="paperStart">Start paper test <span>→</span></button><span class="paper-state" id="paperState">Ready · waiting for your test</span></div>
+      <div class="paper-result" id="paperResult" aria-live="polite">Your result will appear here after the selected number of new ticks.</div>
+    </section>
+
+    <section class="bottom-grid">
+      <article class="panel analysis-panel" id="analysis"><div class="panel-heading"><div><div class="panel-kicker">RECENT TICK DISTRIBUTION</div><h3>Digit analyser</h3></div><span class="status-tag">DESCRIPTIVE DATA</span></div><div class="digit-row" id="digitStats"><span>Collecting ticks to calculate digit distribution…</span></div><p class="insight" id="insightText">The analyser will describe recent digit frequencies after market ticks arrive. Frequencies do not predict the next result.</p></article>
+      <article class="panel risk-panel" id="risk"><div class="panel-heading"><div><div class="panel-kicker">CAPITAL PROTECTION</div><h3>Risk manager</h3></div><span class="status-tag gold">PLANNER ONLY</span></div><p class="panel-description">Estimate a practice risk amount before testing a strategy.</p><div class="risk-fields"><label>PRACTICE BALANCE (USD)<input id="balanceInput" type="number" min="0" step="0.01" value="20"></label><label>RISK PER IDEA (%)<input id="riskInput" type="number" min="0.1" max="100" step="0.1" value="1"></label></div><div class="risk-result"><span>ILLUSTRATIVE RISK AMOUNT</span><strong id="riskAmount">$0.20</strong></div><p class="disclaimer">This is a planning calculator, not a safe-stake recommendation or guarantee.</p></article>
+    </section>
+
+    <footer class="site-footer"><div class="footer-brand">KINGTRADES <span>PRO</span></div><span>Independent third-party project · Not affiliated with Deriv.</span><span>© 2026 KINGTRADES</span></footer>
+  </main>
+</div>
+<script src="/js/app.js" defer></script>
+<script src="/js/modules.js" defer></script>
 </body>
 </html>
