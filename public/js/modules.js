@@ -1,20 +1,73 @@
 (() => {
- const $=id=>document.getElementById(id);
- const presets={cautious:{contract:"under",barrier:8,duration:5,stake:.35,note:"Conservative practice preset; not a recommended live strategy."},balanced:{contract:"over",barrier:4,duration:5,stake:.5,note:"Balanced practice example; outcomes vary."},quick:{contract:"under",barrier:7,duration:1,stake:.35,note:"One-tick practice example; highly variable."}};
- const style=document.createElement("style");style.textContent=".module-grid{display:grid;grid-template-columns:1fr 1fr;gap:13px;margin:13px 0}.module-card{background:linear-gradient(145deg,#111f26,#0e191f);border:1px solid var(--line);border-radius:13px;padding:18px}.module-card h3{font-size:14px;margin:5px 0 12px}.module-card p,.module-card li{font-size:10px;line-height:1.65;color:#a9bab5}.module-card select{background:#0a171c;border:1px solid var(--line);border-radius:7px;color:var(--text);padding:10px;width:100%;margin:5px 0 10px}.module-card ul{padding-left:17px;margin:8px 0}.module-action{background:#102a25;border:1px solid #1e755b;color:var(--accent);border-radius:8px;padding:10px 13px;font:800 10px Manrope;cursor:pointer}.journal-list{max-height:180px;overflow:auto;margin-top:10px}.journal-entry{border-top:1px solid var(--line);padding:9px 0;font-size:9px;color:#b7c8c2;line-height:1.5}.module-muted{font-size:9px;color:var(--muted)}@media(max-width:680px){.module-grid{grid-template-columns:1fr}}";document.head.appendChild(style);
- const sidebar=document.querySelector(".sidebar"),bottom=sidebar?.querySelector(".side-bottom");
- if(bottom){[["#bot-studio","Bot Studio"],["#ai-analyst","AI Analyst"],["#journal","Paper journal"]].reverse().forEach(([href,label])=>{const a=document.createElement("a");a.className="nav";a.href=href;a.textContent=label;sidebar.insertBefore(a,bottom);});}
- const strategy=$("strategy");if(!strategy)return;
- const section=document.createElement("section");section.className="module-grid";
- section.innerHTML='<article class="module-card" id="bot-studio"><div class="eyebrow">BOT WORKSPACE · PRACTICE ONLY</div><h3>Bot Studio</h3><p>Choose a starter template to prefill Strategy Lab. This version does not run a live bot or place orders.</p><label class="module-muted" for="botPreset">Starter template</label><select id="botPreset"><option value="cautious">Cautious practice · Under 8</option><option value="balanced">Balanced practice · Over 4</option><option value="quick">One-tick practice · Under 7</option></select><p id="presetNote">Conservative practice preset; not a recommended live strategy.</p><button class="module-action" id="applyPreset">Load into Strategy Lab</button></article><article class="module-card" id="ai-analyst"><div class="eyebrow">AI ANALYST · LIVE OBSERVATIONS</div><h3>Market brief</h3><p id="aiBrief">Waiting for enough public market ticks to describe recent activity.</p><p class="module-muted">Rule-based summary of displayed data, not an AI prediction or trade signal.</p><button class="module-action" id="refreshBrief">Refresh market brief</button></article><article class="module-card" id="journal"><div class="eyebrow">PAPER TEST RECORDS</div><h3>Practice journal</h3><p>Completed Strategy Lab tests are saved in this browser on this device only. Not Deriv trade history.</p><div class="journal-list" id="journalList"></div><button class="module-action" id="clearJournal">Clear paper journal</button></article><article class="module-card"><div class="eyebrow">COMING MODULES</div><h3>Workspace roadmap</h3><ul><li>Deriv OAuth account centre and account switching</li><li>Secure live trading controls and emergency stop</li><li>Trade history, performance reporting and alerts</li><li>Advanced bot builder and strategy backtesting</li><li>Copy/bulk trading, subject to supported APIs and permissions</li></ul><p class="module-muted">Requires backend services, secure sessions, API permissions and testing.</p></article>';
- strategy.after(section);
- $("botPreset").addEventListener("change",()=>{$("presetNote").textContent=presets[$("botPreset").value].note;});
- $("applyPreset").addEventListener("click",()=>{const p=presets[$("botPreset").value];$("paperContract").value=p.contract;$("paperBarrier").value=p.barrier;$("paperDuration").value=p.duration;$("paperStake").value=p.stake;$("strategy").scrollIntoView({behavior:"smooth",block:"center"});$("paperResult").textContent="Practice template loaded. Review settings before starting the paper test.";});
- const brief=()=>{const q=$("latestQuote")?.textContent||"—",m=$("selectedMarket")?.textContent||"selected market",d=$("insightText")?.textContent||"Digit observations are collecting.",t=$("tickCount")?.textContent||"0 updates";$("aiBrief").textContent=q==="—"?"No quote yet. Wait for the public feed to deliver live ticks.":m+" is displaying "+q+". Feed: "+t+". "+d;};
- $("refreshBrief").addEventListener("click",brief);setInterval(brief,5000);
- const key="kingtrades.paperJournal.v1",read=()=>{try{return JSON.parse(localStorage.getItem(key)||"[]")}catch{return []}};
- const render=()=>{const entries=read();$("journalList").innerHTML=entries.length?entries.map(e=>'<div class="journal-entry"><b>'+e.result+'</b><br>'+e.detail+'<br><span class="module-muted">'+e.time+'</span></div>').join(""):'<div class="module-muted">No paper tests recorded yet.</div>';};
- let previous="";const node=$("paperResult");
- new MutationObserver(()=>{const v=node.textContent||"";if(v===previous||!v.startsWith("HYPOTHETICAL "))return;previous=v;const a=read();a.unshift({result:v.startsWith("HYPOTHETICAL WIN")?"PAPER WIN":"PAPER LOSS",detail:v,time:new Date().toLocaleString()});localStorage.setItem(key,JSON.stringify(a.slice(0,30)));render();}).observe(node,{childList:true,subtree:true,characterData:true});
- $("clearJournal").addEventListener("click",()=>{if(confirm("Clear paper journal entries saved on this device?")){localStorage.removeItem(key);render();}});render();
+  const $ = id => document.getElementById(id);
+  const presets = {
+    cautious:{contract:"under",barrier:8,duration:5,stake:.35,note:"Conservative practice preset; not a recommended live strategy."},
+    balanced:{contract:"over",barrier:4,duration:5,stake:.5,note:"Balanced practice example; outcomes vary."},
+    quick:{contract:"under",barrier:7,duration:1,stake:.35,note:"One-tick practice example; highly variable."}
+  };
+  const sidebar = document.querySelector(".primary-nav");
+  if (sidebar) {
+    const links = [["#bot-studio","Bot studio","⌘"],["#ai-analyst","AI analyst","✧"],["#journal","Paper journal","▤"]];
+    links.forEach(([href,label,icon]) => {
+      if (sidebar.querySelector('a[href="'+href+'"]')) return;
+      const a=document.createElement("a");a.className="nav";a.href=href;
+      const mark=document.createElement("span");mark.className="nav-icon";mark.textContent=icon;
+      a.append(mark,document.createTextNode(label));sidebar.appendChild(a);
+    });
+  }
+  const strategy=$("strategy");
+  if (!strategy) return;
+  const section=document.createElement("section");
+  section.className="module-grid";
+  section.innerHTML =
+    '<article class="module-card" id="bot-studio"><div class="panel-kicker">BOT WORKSPACE · PRACTICE ONLY</div><h3>Bot studio</h3><p>Choose a starter template to prefill Strategy Lab. This version does not run a live bot or place orders.</p><label class="module-muted" for="botPreset">STARTER TEMPLATE</label><select id="botPreset"><option value="cautious">Cautious practice · Under 8</option><option value="balanced">Balanced practice · Over 4</option><option value="quick">One-tick practice · Under 7</option></select><p id="presetNote">Conservative practice preset; not a recommended live strategy.</p><button class="module-action" id="applyPreset">Load into Strategy Lab →</button></article>' +
+    '<article class="module-card" id="ai-analyst"><div class="panel-kicker">MARKET OBSERVATIONS</div><h3>AI analyst</h3><p id="aiBrief">Waiting for enough public market ticks to describe recent activity.</p><p class="module-muted">Rule-based summary of displayed data, not an AI prediction or trade signal.</p><button class="module-action" id="refreshBrief">Refresh market brief ↻</button></article>' +
+    '<article class="module-card" id="journal"><div class="panel-kicker">PAPER TEST RECORDS</div><h3>Practice journal</h3><p>Completed Strategy Lab tests are saved in this browser on this device only. Not Deriv trade history.</p><div class="journal-list" id="journalList"></div><button class="module-action" id="clearJournal">Clear paper journal</button></article>' +
+    '<article class="module-card"><div class="panel-kicker">PRODUCT ROADMAP</div><h3>Advanced workspace</h3><ul><li>Deriv account centre and secure account switching</li><li>Live trading controls with an emergency stop</li><li>Trade history, performance reports and alerts</li><li>Advanced bot builder and strategy backtesting</li><li>Additional market analysis tools</li></ul><p class="module-muted">These advanced capabilities are not enabled in this version and require further secure development and testing.</p></article>';
+  strategy.after(section);
+  $("botPreset").addEventListener("change",()=>{$("presetNote").textContent=presets[$("botPreset").value].note;});
+  $("applyPreset").addEventListener("click",()=>{
+    const p=presets[$("botPreset").value];
+    $("paperContract").value=p.contract;$("paperBarrier").value=p.barrier;
+    $("paperDuration").value=p.duration;$("paperStake").value=p.stake;
+    $("strategy").scrollIntoView({behavior:"smooth",block:"center"});
+    $("paperResult").textContent="Practice template loaded. Review settings before starting the paper test.";
+  });
+  const brief=()=>{
+    const q=$("latestQuote")?.textContent||"—",m=$("selectedMarket")?.textContent||"selected market";
+    const d=$("insightText")?.textContent||"Digit observations are collecting.";
+    const t=$("tickCount")?.textContent||"0 updates";
+    $("aiBrief").textContent=q==="—"?"No quote yet. Wait for the public feed to deliver live ticks.":m+" is displaying "+q+". Feed: "+t+". "+d;
+  };
+  $("refreshBrief").addEventListener("click",brief);
+  setInterval(brief,5000);
+  const key="kingtrades.paperJournal.v1";
+  const read=()=>{try{return JSON.parse(localStorage.getItem(key)||"[]")}catch{return []}};
+  const render=()=>{
+    const list=$("journalList");list.replaceChildren();
+    const entries=read();
+    if(!entries.length){const empty=document.createElement("div");empty.className="module-muted";empty.textContent="No paper tests recorded yet.";list.appendChild(empty);return;}
+    entries.forEach(e=>{
+      const item=document.createElement("div");item.className="journal-entry";
+      const title=document.createElement("b");title.textContent=e.result||"PAPER TEST";
+      const detail=document.createElement("div");detail.textContent=e.detail||"";
+      const time=document.createElement("span");time.className="module-muted";time.textContent=e.time||"";
+      item.append(title,detail,time);list.appendChild(item);
+    });
+  };
+  let previous="";
+  const node=$("paperResult");
+  new MutationObserver(()=>{
+    const value=node.textContent||"";
+    if(value===previous||!value.startsWith("HYPOTHETICAL "))return;
+    previous=value;
+    const entries=read();
+    entries.unshift({result:value.startsWith("HYPOTHETICAL WIN")?"PAPER WIN":"PAPER LOSS",detail:value,time:new Date().toLocaleString()});
+    try{localStorage.setItem(key,JSON.stringify(entries.slice(0,30)));}catch{}
+    render();
+  }).observe(node,{childList:true,subtree:true,characterData:true});
+  $("clearJournal").addEventListener("click",()=>{
+    if(confirm("Clear paper journal entries saved on this device?")){localStorage.removeItem(key);render();}
+  });
+  render();
 })();
