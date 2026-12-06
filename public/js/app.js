@@ -192,7 +192,7 @@ function startPaperTest() {
 function processPaperTick(item) {
   if (!paperTest) return;
   paperTest.seen++;
-  const digit = Number(formatQuote(item.quote).replace(/\\D/g,"").slice(-1));
+  const digit = Number(formatQuote(item.quote).replace(/\D/g,"").slice(-1));
   $("paperResult").textContent = "Tick " + paperTest.seen + " of " + paperTest.duration + " · latest digit: " + digit;
   if (paperTest.seen < paperTest.duration) return;
   const test = paperTest;
