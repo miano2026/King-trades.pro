@@ -66,6 +66,20 @@
         </article>
       </section>
 
+
+      <section class="panel strategy-panel" id="strategy">
+        <div class="panel-head"><div><div class="eyebrow">PRACTICE WORKSPACE</div><h3>Strategy Lab</h3></div><span class="soft-tag">Paper trading only</span></div>
+        <p class="strategy-note">Test a simple digit contract against incoming live ticks. No Deriv account connection, real orders or real money are used.</p>
+        <div class="strategy-fields">
+          <label>Contract<select id="paperContract"><option value="over">Over</option><option value="under">Under</option></select></label>
+          <label>Barrier digit<input id="paperBarrier" type="number" min="0" max="9" step="1" value="5"></label>
+          <label>Duration (ticks)<input id="paperDuration" type="number" min="1" max="100" step="1" value="5"></label>
+          <label>Practice stake (USD)<input id="paperStake" type="number" min="0.35" max="10000" step="0.01" value="1"></label>
+        </div>
+        <div class="strategy-actions"><button class="outline-btn" id="paperStart">Start paper test</button><span class="paper-state" id="paperState">Ready · waiting for your test</span></div>
+        <div class="paper-result" id="paperResult" aria-live="polite">Your result will appear here after the selected number of new ticks.</div>
+      </section>
+
       <section class="bottom-grid">
         <article class="panel" id="analysis"><div class="panel-head"><div><div class="eyebrow">MARKET OBSERVATIONS</div><h3>Digit analyser</h3></div><span class="soft-tag">Descriptive</span></div><div class="digit-row" id="digitStats"><span>Collecting ticks to calculate digit distribution…</span></div><p class="insight" id="insightText">The analyser will describe recent digit frequencies after market ticks arrive. Frequencies do not predict the next result.</p></article>
         <article class="panel" id="risk"><div class="panel-head"><div><div class="eyebrow">CAPITAL PROTECTION</div><h3>Risk manager</h3></div><span class="soft-tag">Planner only</span></div><div class="risk-fields"><label>Practice balance (USD)<input id="balanceInput" type="number" min="0" step="0.01" value="20"></label><label>Risk per idea (%)<input id="riskInput" type="number" min="0.1" max="100" step="0.1" value="1"></label></div><div class="risk-result"><span>Illustrative risk amount</span><strong id="riskAmount">$0.20</strong></div><p class="tiny muted">This calculator does not place trades or guarantee a safe stake.</p></article>
