@@ -7,7 +7,7 @@ let selected = "R_10";
 let socket;
 let chartMode = "line";
 let tickTotal = 0;
-let appId = "";
+let appId = "";\nlet paperTest = null;
 
 async function init() {
   try {
@@ -24,6 +24,7 @@ async function init() {
     document.querySelectorAll(".chart-toggle").forEach(b => b.classList.toggle("active", b === btn));
     drawChart();
   }));
+  $("paperStart").addEventListener("click", startPaperTest);
   $("balanceInput").addEventListener("input", updateRisk);
   $("riskInput").addEventListener("input", updateRisk);
   updateRisk();
@@ -76,6 +77,7 @@ function handleTick(tick) {
   const row = document.querySelector(`.market-row[data-symbol="${symbol}"] strong`);
   if (row) row.textContent = price;
   $("tickCount").textContent = tickTotal + " updates";
+  if (paperTest && symbol === paperTest.symbol) processPaperTick(item);
   if (symbol === selected) {
     $("latestQuote").textContent = price;
     $("chartPrice").textContent = price;
@@ -165,3 +167,42 @@ function updateRisk() {
   $("riskAmount").textContent = "$" + (balance*risk/100).toFixed(2);
 }
 init();
+
+function startPaperTest() {
+  if (paperTest) {
+    $("paperState").textContent = "A paper test is already running";
+    return;
+  }
+  const barrier = Number($("paperBarrier").value);
+  const duration = Number($("paperDuration").value);
+  const stake = Number($("paperStake").value);
+  const contract = $("paperContract").value;
+  if (!Number.isInteger(barrier) || barrier < 0 || barrier > 9 ||
+      !Number.isInteger(duration) || duration < 1 || duration > 100 ||
+      !Number.isFinite(stake) || stake < 0.35) {
+    $("paperResult").textContent = "Check your settings: barrier 0–9, duration 1–100 ticks, and practice stake at least $0.35.";
+    return;
+  }
+  paperTest = {symbol:selected, contract, barrier, duration, stake, seen:0};
+  $("paperState").textContent = "Running · " + labels[selected];
+  $("paperResult").textContent = "Paper test started. Waiting for " + duration + " new ticks on " + labels[selected] + ".";
+  $("paperStart").textContent = "Test running…";
+  $("paperStart").disabled = true;
+}
+function processPaperTick(item) {
+  if (!paperTest) return;
+  paperTest.seen++;
+  const digit = Number(formatQuote(item.quote).replace(/\\D/g,"").slice(-1));
+  $("paperResult").textContent = "Tick " + paperTest.seen + " of " + paperTest.duration + " · latest digit: " + digit;
+  if (paperTest.seen < paperTest.duration) return;
+  const test = paperTest;
+  const won = test.contract === "over" ? digit > test.barrier : digit < test.barrier;
+  paperTest = null;
+  $("paperState").textContent = "Completed · " + labels[test.symbol];
+  $("paperStart").disabled = false;
+  $("paperStart").textContent = "Run another paper test";
+  $("paperResult").textContent = (won ? "HYPOTHETICAL WIN" : "HYPOTHETICAL LOSS") +
+    " · Final digit " + digit + " · " + (test.contract === "over" ? "Over " : "Under ") +
+    test.barrier + " · " + test.duration + " ticks · Practice stake $" + test.stake.toFixed(2) +
+    ". No payout or profit is calculated; this was not a real trade.";
+}
