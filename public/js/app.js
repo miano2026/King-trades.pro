@@ -3,6 +3,7 @@ const symbols = ["R_10", "R_25", "R_50", "R_75", "R_100"];
 const labels = { R_10:"Volatility 10", R_25:"Volatility 25", R_50:"Volatility 50", R_75:"Volatility 75", R_100:"Volatility 100" };
 const history = Object.fromEntries(symbols.map(s => [s, []]));
 const latest = {};
+const pipSizes = {};
 let selected = "R_10";
 let socket;
 let reconnectTimer = null;
@@ -91,6 +92,7 @@ function connectFeed() {
       if (data.msg_type === "history" && data.history && data.req_id === activeHistoryRequest) {
         const prices = data.history.prices || [];
         const times = data.history.times || [];
+        if (Number.isInteger(Number(data.pip_size))) pipSizes[selected] = Number(data.pip_size);
         history[selected] = prices.map((price, i) => ({
           quote: Number(price),
           epoch: Number(times[i]) || Date.now() / 1000
@@ -176,6 +178,7 @@ function handleTick(tick) {
   if (!symbols.includes(symbol)) return;
   const quote = Number(tick.quote);
   if (!Number.isFinite(quote)) return;
+  if (Number.isInteger(Number(tick.pip_size))) pipSizes[symbol] = Number(tick.pip_size);
   const item = {quote, epoch: tick.epoch || Date.now()/1000};
   latest[symbol] = item;
   history[symbol].push(item);
@@ -196,7 +199,10 @@ function handleTick(tick) {
     updateDigitStats();
   }
 }
-function formatQuote(n) { return n.toFixed(3); }
+function formatQuote(n, symbol = selected) {
+  const precision = Number.isInteger(pipSizes[symbol]) ? Math.min(10, Math.max(0, pipSizes[symbol])) : 3;
+  return Number(n).toFixed(precision);
+}
 function selectMarket(symbol) {
   selected = symbol;
   $("marketSelect").value = symbol;
