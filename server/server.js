@@ -140,6 +140,30 @@ app.get("/auth/deriv/callback", async (req, res) => {
   }
 });
 
+app.post("/api/account/otp", async (req, res) => {
+  noStore(res);
+  const { session } = getSession(req);
+  if (!session?.accessToken) return res.status(401).json({ error: "Connect your Deriv account first." });
+  const accountId = String(req.body?.accountId || "");
+  const owned = (session.accounts || []).some(account => String(account.accountId) === accountId);
+  if (!accountId || !owned) return res.status(403).json({ error: "Choose an account returned by your Deriv authorisation." });
+  try {
+    const response = await fetch("https://api.derivws.com/trading/v1/options/accounts/" + encodeURIComponent(accountId) + "/otp", {
+      method: "POST",
+      headers: { Authorization: "Bearer " + session.accessToken }
+    });
+    const payload = await response.json();
+    if (!response.ok || !payload?.data?.url) {
+      console.error("Deriv OTP request failed:", response.status);
+      return res.status(response.status || 502).json({ error: "Deriv could not open the selected trading session. Reconnect and try again." });
+    }
+    return res.json({ url: payload.data.url });
+  } catch (error) {
+    console.error("Deriv OTP request failed:", error.message);
+    return res.status(502).json({ error: "Could not reach Deriv. Please try again." });
+  }
+});
+
 app.post("/api/disconnect", (req, res) => {
   noStore(res);
   const { id } = getSession(req);
