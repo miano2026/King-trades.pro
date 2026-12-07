@@ -95,7 +95,7 @@ app.get("/auth/deriv", (req, res) => {
   const state = crypto.randomBytes(24).toString("hex");
   session.oauth = { verifier, state, createdAt: Date.now() };
   const url = new URL("https://auth.deriv.com/oauth2/auth");
-  url.search = new URLSearchParams({
+  const authParams = {
     response_type: "code",
     client_id: appId,
     redirect_uri: redirectUri,
@@ -103,7 +103,9 @@ app.get("/auth/deriv", (req, res) => {
     state,
     code_challenge: challenge,
     code_challenge_method: "S256"
-  }).toString();
+  };
+  if (req.query.mode === "signup") authParams.prompt = "registration";
+  url.search = new URLSearchParams(authParams).toString();
   res.redirect(url.toString());
 });
 
@@ -231,10 +233,12 @@ app.post("/api/auth/login",async(req,res)=>{
 });
 app.get("/api/auth/me",async(req,res)=>{noStore(res);try{const user=await currentUser(req);return res.json({user:user?{id:user.id,name:user.name,email:user.email}:null});}catch{return res.status(500).json({error:"Could not check login status."});}});
 app.post("/api/auth/logout",async(req,res)=>{noStore(res);if(pool){const token=userCookie(req);if(token){const hash=crypto.createHash("sha256").update(token).digest("hex");await pool.query("DELETE FROM user_sessions WHERE token_hash=$1",[hash]).catch(()=>{});}}res.clearCookie(USER_COOKIE,{httpOnly:true,secure:baseUrl.startsWith("https://"),sameSite:"lax",path:"/"});res.json({ok:true});});
-app.get("/forgot-password",(req,res)=>res.sendFile(path.join(root,"public","forgot-password.html")));
-app.use(async(req,res,next)=>{
+app.get("/forgot-password",(req,res)=>res.redirect("/login"));
+app.use((req,res,next)=>{
   if(req.path.startsWith("/api/")||req.path.startsWith("/auth/")||["/login","/signup","/forgot-password"].includes(req.path)||req.path.startsWith("/css/")||req.path.startsWith("/js/")||req.path.startsWith("/assets/"))return next();
-  try{const user=await currentUser(req);if(!user)return res.redirect("/login");req.ktUser=user;return next();}catch{return res.redirect("/login");}
+  const { session } = getSession(req);
+  if(!session?.accessToken || (session.tokenExpiresAt && session.tokenExpiresAt <= Date.now())) return res.redirect("/login");
+  return next();
 });
 app.use(express.static(path.join(root, "public"), { extensions: ["html"] }));
 app.get("*", (_req, res) => res.sendFile(path.join(root, "public", "index.html")));
