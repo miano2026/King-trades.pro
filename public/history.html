@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#06101f"><title>Trade History | KINGTRADES</title><link rel="stylesheet" href="/css/style.css"></head>
+<body><div class="app-shell"><main class="main-content">
+<header class="db-topbar"><a href="/" class="brand-copy">KINGTRADES <small>PRO SUITE</small></a><div class="account-mini"><a class="outline-action" href="/">Dashboard</a><a class="outline-action" href="/manual-trader.html">Manual trade</a></div></header>
+<nav class="primary-nav" style="position:sticky;top:0;z-index:30"><a class="nav" href="/">Overview</a><a class="nav" href="/markets.html">Live Markets</a><a class="nav" href="/manual-trader.html">Manual Trader</a><a class="nav" href="/bots.html">Bot Builder</a><a class="nav" href="/free-bots.html">Bot Library</a><a class="nav" href="/analysis.html">Digit Analyser</a><a class="nav" href="/ai-lab.html">AI Lab</a><a class="nav" href="/copy-trader.html">Copy Trader</a><a class="nav active" href="/history.html">Trade History</a><a class="nav" href="/academy.html">Academy</a></nav>
+<section class="welcome-banner"><div><div class="welcome-label">ACCOUNT ACTIVITY WORKSPACE</div><h1>Trade History</h1><p>View executed trades and account transactions from Deriv.</p></div></section>
+<section class="panel"><div class="panel-heading"><div><div class="panel-kicker">SECURE DERIV ACCOUNT</div><h3>Statement filters</h3></div><span class="status-tag amber" id="historyStatus">NOT CONNECTED</span></div>
+<p class="panel-description">Connect through Deriv authorization, select an account, and load its official statement. This page is read-only.</p>
+<div class="strategy-fields">
+<label>ACCOUNT<select id="historyAccount"><option value="">Connect Deriv to load accounts</option></select></label>
+<label>TRANSACTION TYPE<select id="historyType"><option value="">All activity</option><option value="buy">Buy</option><option value="sell">Sell</option><option value="deposit">Deposit</option><option value="withdrawal">Withdrawal</option></select></label>
+<label>ROWS PER PAGE<select id="historyLimit"><option value="25">25</option><option value="50" selected>50</option><option value="100">100</option><option value="250">250</option></select></label>
+</div>
+<div class="strategy-actions"><button class="outline-action" id="historyConnect">Connect / Reconnect Deriv</button><button class="primary-button" id="historyLoad" disabled>Load statement</button><button class="outline-action" id="historyMore" disabled>Load more</button></div>
+<div id="historyMessage" class="paper-result" role="status">Connect your Deriv account to view statement activity.</div>
+<div class="analysis-stats"><div><small>TRANSACTIONS LOADED</small><b id="historyCount">0</b></div><div><small>BUY ORDERS</small><b id="historyBuys">0</b></div><div><small>SELLS</small><b id="historySells">0</b></div><div><small>ACCOUNT CURRENCY</small><b id="historyCurrency">—</b></div></div>
+<div style="overflow-x:auto;margin-top:14px"><table style="width:100%;border-collapse:collapse;min-width:680px;font-size:11px"><thead><tr style="text-align:left;color:#7ea4c5;border-bottom:1px solid #23415d"><th style="padding:10px">DATE / TIME</th><th style="padding:10px">TYPE</th><th style="padding:10px">DESCRIPTION</th><th style="padding:10px;text-align:right">AMOUNT</th><th style="padding:10px;text-align:right">BALANCE AFTER</th><th style="padding:10px">CONTRACT</th></tr></thead><tbody id="historyRows"><tr><td colspan="6" style="padding:14px;color:#7898b7">No statement loaded.</td></tr></tbody></table></div>
+<p class="disclaimer">Statement data is supplied by Deriv. The list shows recorded account transactions, not pending proposals. Never share your Deriv password or API token.</p></section>
+</main></div><script src="/js/history.js" defer></script></body></html>
