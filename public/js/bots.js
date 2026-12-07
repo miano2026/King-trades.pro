@@ -19,7 +19,16 @@
    if(m.subscription?.id)tickSub=m.subscription.id;
    if(active&&!openContract&&!proposalPending&&!waiting){
     const c=limits;
-    if(Date.now()-lastTradeAt>=c.cooldown*1000)placeTrade();
+    const precision=Number.isInteger(Number(m.tick.pip_size))?Number(m.tick.pip_size):2;
+    const printed=Number(m.tick.quote).toFixed(Math.max(0,Math.min(10,precision)));
+    const digit=Number(printed.slice(-1));
+    const signal=c.signal==="any"||
+      (c.signal==="above"&&digit>c.signalDigit)||
+      (c.signal==="below"&&digit<c.signalDigit)||
+      (c.signal==="equals"&&digit===c.signalDigit)||
+      (c.signal==="even"&&digit%2===0)||
+      (c.signal==="odd"&&digit%2===1);
+    if(signal&&Date.now()-lastTradeAt>=c.cooldown*1000)placeTrade();
    }
   }
   if(m.proposal){proposalPending=false;if(!active)return;try{send({buy:m.proposal.id,price:Number(m.proposal.ask_price)});proposalPending=true;}catch(e){stopBot(e.message);}}
