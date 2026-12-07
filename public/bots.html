@@ -13,7 +13,20 @@
 <label>BARRIER<input id="botBarrier" type="number" min="0" max="9" value="5"></label>
 <label>STAKE (account currency)<input id="botStake" type="number" min="0.35" step="0.01" value="0.35"></label>
 <label>CONTRACT DURATION (ticks)<input id="botDuration" type="number" min="1" max="10" value="1"></label>
-</div><div class="strategy-actions"><button class="outline-action" id="botConnect">Connect Deriv demo</button><button class="outline-action" id="botSave">Save strategy</button><button class="outline-action" id="botLoad">Load strategy</button></div></section>
+</div><div class="panel" style="margin:14px 0;background:#061326;border:1px dashed #27617b">
+<div class="panel-kicker">VISUAL RULE BLOCKS</div>
+<div style="display:grid;gap:9px;margin-top:12px">
+<div class="paper-result" style="border-left:4px solid #08c9f4"><b>WHEN</b> a new live market tick arrives</div>
+<div class="paper-result" style="border-left:4px solid #ad72ff"><b>IF</b> the last digit matches this condition
+<div class="strategy-fields" style="margin-top:10px">
+<label>CONDITION<select id="botSignal"><option value="any">Every tick</option><option value="above">Last digit is above</option><option value="below">Last digit is below</option><option value="equals">Last digit equals</option><option value="even">Last digit is even</option><option value="odd">Last digit is odd</option></select></label>
+<label>CONDITION DIGIT<input id="botSignalDigit" type="number" min="0" max="9" value="5"></label>
+</div></div>
+<div class="paper-result" style="border-left:4px solid #00d77d"><b>THEN</b> request a quote and place one demo Digit Over/Under contract using the stake and risk limits below.</div>
+</div>
+<p class="disclaimer">The IF block filters entries using observed ticks. It does not predict the next digit or guarantee a win.</p>
+</div>
+<div class="strategy-actions"><button class="outline-action" id="botConnect">Connect Deriv demo</button><button class="outline-action" id="botSave">Save strategy</button><button class="outline-action" id="botLoad">Load strategy</button></div></section>
 <section class="panel"><div class="panel-kicker">STEP 2 · RISK CONTROL</div><h3>Session protection</h3><div class="strategy-fields">
 <label>MAX TRADES<input id="botMaxTrades" type="number" min="1" max="100" value="10"></label>
 <label>MAX SESSION LOSS<input id="botMaxLoss" type="number" min="0.35" step="0.01" value="2"></label>
