@@ -278,6 +278,7 @@ function updateRisk() {
 init();
 
 function startPaperTest() {
+  try { if (JSON.parse(localStorage.getItem("kingtrades.safety.v1") || "{}").stopped) { $("paperResult").textContent = "Emergency STOP is ON. Turn it off in Automation & safety controls before starting a practice test."; return; } } catch {}
   if (paperTest) {
     $("paperState").textContent = "A paper test is already running";
     return;
