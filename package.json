@@ -12,6 +12,8 @@
     "check": "node --check server/server.js && node --check public/js/app.js"
   },
   "dependencies": {
-    "express": "^4.21.2"
+    "express": "^4.21.2",
+    "pg": "^8.13.1",
+    "bcryptjs": "^2.4.3"
   }
 }
