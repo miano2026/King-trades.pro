@@ -65,6 +65,7 @@
   });
   $("emergencyStop").addEventListener("click",()=>{
     stopped=!stopped;
+    if(stopped) window.dispatchEvent(new CustomEvent("kingtrades:emergency-stop"));
     localStorage.setItem(safetyKey,JSON.stringify({...loadSafety(),stopped}));
     paintStop();
     $("safetyMessage").textContent=stopped?"STOP is ON for the local practice workspace. No live trading engine is connected.":"STOP is OFF for the local practice workspace. Live trading remains locked.";
