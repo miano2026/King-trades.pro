@@ -184,7 +184,7 @@ function handleTick(tick) {
   history[symbol].push(item);
   if (history[symbol].length > 100) history[symbol].shift();
   tickTotal++;
-  const price = formatQuote(quote);
+  const price = formatQuote(quote, symbol);
   const row = document.querySelector(`.market-row[data-symbol="${symbol}"] strong`);
   if (row) row.textContent = price;
   $("tickCount").textContent = tickTotal + " updates";
@@ -317,7 +317,7 @@ window.addEventListener("kingtrades:emergency-stop", () => {
 function processPaperTick(item) {
   if (!paperTest) return;
   paperTest.seen++;
-  const digit = Number(formatQuote(item.quote).replace(/\D/g,"").slice(-1));
+  const digit = Number(formatQuote(item.quote, paperTest.symbol).replace(/\D/g,"").slice(-1));
   $("paperResult").textContent = "Tick " + paperTest.seen + " of " + paperTest.duration + " · latest digit: " + digit;
   if (paperTest.seen < paperTest.duration) return;
   const test = paperTest;
