@@ -9,7 +9,7 @@
   },
   "scripts": {
     "start": "node server/server.js",
-    "check": "node --check server/server.js && node --check public/js/app.js && node --check public/js/bots.js && node --check public/js/trading.js && node --check public/js/modules.js && node --check public/js/markets.js && node --check public/js/analysis.js && node --check public/js/ai-lab.js"
+    "check": "node --check server/server.js && node --check public/js/app.js && node --check public/js/bots.js && node --check public/js/trading.js && node --check public/js/modules.js && node --check public/js/markets.js && node --check public/js/analysis.js && node --check public/js/ai-lab.js && node --check public/js/history.js"
   },
   "dependencies": {
     "express": "^4.21.2",
