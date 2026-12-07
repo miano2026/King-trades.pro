@@ -8,90 +8,14 @@
 <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500;700&family=Manrope:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/css/style.css">
 </head>
-<body>
-<div class="app-shell">
-<aside class="sidebar">
-<a class="brand" href="#overview"><span class="brand-mark">K<span>✦</span></span><span class="brand-copy">KINGTRADES<small>SMART TRADING PLATFORM</small></span></a>
-<div class="sidebar-caption">PLATFORM</div>
-<nav class="primary-nav" aria-label="Main navigation">
-<a class="nav active" href="#overview"><span class="nav-icon">▦</span>Dashboard</a>
-<a class="nav" href="#bot-builder"><span class="nav-icon">♙</span>Bot Builder</a>
-<a class="nav" href="#free-bots"><span class="nav-icon">▣</span>Free Bots</a>
-<a class="nav" href="#ai-suite"><span class="nav-icon">✺</span>AI Suite</a>
-<a class="nav" href="#analysis-tool"><span class="nav-icon">⌁</span>Analysis Tool</a>
-<a class="nav" href="#manual-trader"><span class="nav-icon">⇄</span>Manual Trader</a>
-<a class="nav" href="#charts"><span class="nav-icon">⌗</span>Charts</a>
-<a class="nav" href="#copy-trader"><span class="nav-icon">▣</span>Copy Trader</a>
-<a class="nav" href="#academy"><span class="nav-icon">▤</span>Trade Academy</a>
-</nav>
-<div class="sidebar-bottom"><div class="connection-card"><div class="connection-top"><span class="connection-light"></span><span>DERIV ACCOUNT</span></div><strong id="accountState">Not connected</strong><p>Connect securely through Deriv authorisation.</p><button class="connect-button full" id="connectBtn">Connect Deriv ↗</button></div><div class="sidebar-foot">◆ Never share your password or API token.</div></div>
-</aside>
-<main class="main-content" id="overview">
-<header class="db-topbar">
-<div class="db-top-left"><button class="icon-btn" id="menuToggle" aria-label="Menu">☰</button><button class="icon-btn" aria-label="Support">☎</button><button class="icon-btn" id="refreshPage" aria-label="Refresh">↻</button></div>
-<div class="cashier-wrap"><button class="cashier-btn" id="cashierBtn">▣ Cashier</button></div>
-<div class="account-mini"><span class="currency-flag">🇺🇸</span><b id="accountBalance">— USD</b><button class="icon-btn" id="connectTop">⌄</button></div>
-</header>
-<div class="mobile-nav-hint">Swipe the tabs to explore KINGTRADES</div>
-<section class="welcome-banner">
-<div><div class="welcome-label">WELCOME TO YOUR TRADING WORKSPACE</div><h1>Hello Trader <span>👋</span></h1><p>“Every expert was once a beginner. Keep learning and trading responsibly.”</p></div>
-<div class="welcome-chip"><i></i> MARKET MONITOR <b>ACTIVE</b></div>
-</section>
-<section class="quick-section">
-<div class="section-title"><div><small>GET STARTED</small><h2>Quick actions</h2></div><span>Choose a workspace</span></div>
-<div class="quick-grid">
-<a class="quick-card cyan" href="#bot-builder"><span class="quick-icon">📂</span><b>Upload Bot</b><p>Import a bot XML file from your device</p><strong>Open →</strong></a>
-<a class="quick-card green" href="#free-bots"><span class="quick-icon">🤖</span><b>Free Bots</b><p>Browse ready-made trading strategies</p><strong>Open →</strong></a>
-<a class="quick-card purple" href="#bot-builder"><span class="quick-icon">🧩</span><b>Bot Editor</b><p>Build and customise a trading strategy</p><strong>Open →</strong></a>
-<a class="quick-card gold" href="#strategy"><span class="quick-icon">⚡</span><b>Quick Strategy</b><p>Start with a pre-built practice template</p><strong>Open →</strong></a>
-</div>
-</section>
-<section class="section-heading" id="markets"><div><div class="eyebrow">LIVE DERIV DATA</div><h2>Market overview</h2></div><span class="feed-pill"><i id="feedDot"></i><span id="feedLabel">Connecting to public market data…</span></span></section>
-<section class="market-layout">
-<article class="panel chart-panel" id="charts"><div class="panel-heading"><div><div class="panel-kicker">PRICE ACTION</div><h3>Live price chart</h3></div><div class="chart-controls"><label class="market-select-wrap"><span>MARKET</span><select id="marketSelect"><option value="R_10">Volatility 10</option><option value="R_25">Volatility 25</option><option value="R_50">Volatility 50</option><option value="R_75">Volatility 75</option><option value="R_100">Volatility 100</option></select></label><div class="chart-switch"><button class="chart-toggle active" data-mode="line">Line</button><button class="chart-toggle" data-mode="candle">Candles</button></div></div></div>
-<div class="chart-price-row"><div><div class="chart-price-label">CURRENT QUOTE</div><strong id="chartPrice">—</strong></div><span class="chart-change" id="chartChange">Waiting for ticks</span></div>
-<div class="chart-wrap"><canvas id="priceChart"></canvas><div class="chart-empty" id="chartEmpty">Connecting to public market data…</div></div>
-<div class="chart-bottom"><span><i class="chart-live-dot"></i> LIVE TICKS</span><span id="tickCount">0 updates</span><span>PUBLIC MARKET DATA</span></div></article>
-<article class="panel watch-panel"><div class="panel-heading"><div><div class="panel-kicker">QUICK SELECT</div><h3>Market watchlist</h3></div><span class="watch-count">05 MARKETS</span></div>
-<div class="market-list" id="marketList">
-<button class="market-row selected" data-symbol="R_10"><span class="market-symbol"><b>Volatility 10</b><small>R_10 · Synthetic</small></span><strong>—</strong><span class="row-arrow">›</span></button>
-<button class="market-row" data-symbol="R_25"><span class="market-symbol"><b>Volatility 25</b><small>R_25 · Synthetic</small></span><strong>—</strong><span class="row-arrow">›</span></button>
-<button class="market-row" data-symbol="R_50"><span class="market-symbol"><b>Volatility 50</b><small>R_50 · Synthetic</small></span><strong>—</strong><span class="row-arrow">›</span></button>
-<button class="market-row" data-symbol="R_75"><span class="market-symbol"><b>Volatility 75</b><small>R_75 · Synthetic</small></span><strong>—</strong><span class="row-arrow">›</span></button>
-<button class="market-row" data-symbol="R_100"><span class="market-symbol"><b>Volatility 100</b><small>R_100 · Synthetic</small></span><strong>—</strong><span class="row-arrow">›</span></button></div><div class="watch-foot">Select a market to load its chart and digit analysis.</div></article></section>
-<section class="section-heading" id="bot-builder"><div><div class="eyebrow">AUTOMATION WORKSPACE</div><h2>Bot Builder</h2></div><span class="section-note">Visual strategy setup</span></section>
-<section class="panel bot-builder-panel" id="strategy"><div class="panel-heading"><div><div class="panel-kicker">CREATE YOUR BOT</div><h3>Build a strategy</h3></div><span class="status-tag amber">PRACTICE MODE</span></div>
-<p class="panel-description">Choose a contract, barrier and duration. Test the logic against live incoming ticks without placing a real order.</p>
-<div class="strategy-fields"><label>CONTRACT<select id="paperContract"><option value="over">Over</option><option value="under">Under</option></select></label><label>BARRIER DIGIT<input id="paperBarrier" type="number" min="0" max="9" value="5"></label><label>DURATION (TICKS)<input id="paperDuration" type="number" min="1" max="100" value="5"></label><label>PRACTICE STAKE (USD)<input id="paperStake" type="number" min="0.35" value="1" step="0.01"></label></div>
-<div class="strategy-actions"><button class="primary-button" id="paperStart">▶ Run practice test</button><span class="paper-state" id="paperState">Ready · waiting for your test</span></div><div class="paper-result" id="paperResult">Your test result will appear here after the selected number of new ticks.</div></section>
-<section class="section-heading" id="free-bots"><div><div class="eyebrow">STRATEGY LIBRARY</div><h2>Free Bots</h2></div><span class="section-note">Templates to customise and test</span></section>
-<section class="freebot-grid">
-<article class="freebot-card"><span class="bot-tag">DIGITS</span><h3>Over 1 / Over 2</h3><p>Example digit-over setup with adjustable barrier and tick duration.</p><button class="outline-action" data-preset="over1">Use template →</button></article>
-<article class="freebot-card"><span class="bot-tag">DIGITS</span><h3>Under 8</h3><p>Example under-digit setup for controlled paper testing.</p><button class="outline-action" data-preset="under8">Use template →</button></article>
-<article class="freebot-card"><span class="bot-tag">EVEN / ODD</span><h3>Even / Odd practice</h3><p>Study recent digit distribution before choosing a practice setup.</p><button class="outline-action" data-preset="evenodd">Open analysis →</button></article>
-<article class="freebot-card"><span class="bot-tag">CUSTOM</span><h3>Build your own</h3><p>Start from a blank strategy and configure the test parameters.</p><a class="outline-action" href="#bot-builder">Open builder →</a></article>
-</section>
-<section class="section-heading" id="ai-suite"><div><div class="eyebrow">MARKET INTELLIGENCE</div><h2>AI Suite</h2></div><span class="section-note">Evidence-based market summaries</span></section>
-<section class="ai-grid">
-<article class="panel ai-card"><div class="ai-icon">🧠</div><h3>AI Robots</h3><p>Rule-based summaries of current tick activity and selected market conditions.</p><button class="outline-action" id="aiRefresh">Generate market brief ↻</button></article>
-<article class="panel ai-card"><div class="ai-icon">✦</div><h3>Pro AI</h3><p>Review recent price movement, digit frequencies and risk considerations.</p><button class="outline-action" id="aiPro">Analyse selected market →</button></article>
-<article class="panel ai-card"><div class="ai-icon">⚡</div><h3>Speedbot</h3><p>Fast paper-test templates. No real-money execution is enabled by this panel.</p><a class="outline-action" href="#bot-builder">Configure test →</a></article>
-</section>
-<section class="section-heading" id="analysis-tool"><div><div class="eyebrow">RECENT TICK DISTRIBUTION</div><h2>Analysis Tool · Digit analyser</h2></div><span class="status-tag">DESCRIPTIVE DATA</span></section>
-<section class="panel analysis-panel"><div class="digit-row" id="digitStats"><span>Collecting ticks to calculate digit distribution…</span></div><p class="insight" id="insightText">Digit frequencies describe recent history and do not predict the next result.</p><div class="analysis-stats"><div><small>SELECTED MARKET</small><b id="selectedMarket">Volatility 10</b></div><div><small>LATEST QUOTE</small><b id="latestQuote">—</b></div><div><small>LAST DIGIT</small><b id="lastDigit">—</b></div><div><small>ACCOUNT STATUS</small><b id="accountValue">Not linked</b></div></div></section>
-<section class="section-heading" id="manual-trader"><div><div class="eyebrow">TRADE WORKSPACE</div><h2>Manual Trader</h2></div><span class="status-tag amber">LIVE ORDERS DISABLED</span></section>
-<section class="panel manual-panel"><h3>Contract preview</h3><p class="panel-description">Choose a contract and barrier to preview the setup. This panel does not submit trades.</p><div class="strategy-fields"><label>CONTRACT<select id="manualContract"><option>Over</option><option>Under</option><option>Even</option><option>Odd</option></select></label><label>BARRIER<input id="manualBarrier" type="number" min="0" max="9" value="5"></label><label>DURATION<input id="manualDuration" type="number" min="1" max="100" value="5"></label><label>STAKE (USD)<input id="manualStake" type="number" min="0.35" value="1" step="0.01"></label></div><div class="paper-result" id="manualPreview">Preview only — connect your Deriv account for account information. Real order placement is not available in this release.</div></section>
-<section class="section-heading" id="copy-trader"><div><div class="eyebrow">TRADE RECORDS</div><h2>Copy Trader & Journal</h2></div><span class="section-note">Personal paper-test records</span></section>
-<section class="panel"><h3>Paper trading journal</h3><div id="journalList" class="journal-list"><span class="module-muted">No paper tests recorded yet.</span></div><button class="outline-action" id="clearJournal">Clear journal</button><p class="disclaimer">This is not Deriv trade history and does not copy another trader's account.</p></section>
-<section class="section-heading" id="academy"><div><div class="eyebrow">LEARN THE PLATFORM</div><h2>Trade Academy</h2></div></section>
-<section class="freebot-grid"><article class="freebot-card"><span class="bot-tag">LESSON 01</span><h3>Understanding synthetic indices</h3><p>Learn what a synthetic index is and how tick-based contracts work.</p></article><article class="freebot-card"><span class="bot-tag">LESSON 02</span><h3>Digit contracts</h3><p>Understand Over, Under, Even and Odd contract conditions.</p></article><article class="freebot-card"><span class="bot-tag">LESSON 03</span><h3>Risk management</h3><p>Plan limits and understand that every trade can lose.</p></article></section>
-<section class="section-heading" id="risk"><div><div class="eyebrow">CAPITAL PROTECTION</div><h2>Risk manager</h2></div><span class="status-tag gold">PLANNER ONLY</span></section>
-<section class="panel risk-panel"><p class="panel-description">Illustrative practice risk calculator. It does not recommend a safe stake.</p><div class="risk-fields"><label>PRACTICE BALANCE (USD)<input id="balanceInput" type="number" min="0" step="0.01" value="20"></label><label>RISK PER IDEA (%)<input id="riskInput" type="number" min="0.1" max="100" step="0.1" value="1"></label></div><div class="risk-result"><span>ILLUSTRATIVE RISK AMOUNT</span><strong id="riskAmount">$0.20</strong></div><p class="disclaimer">Trading involves risk. No strategy or AI summary guarantees an outcome.</p></section>
-<footer class="site-footer"><div class="footer-brand">KINGTRADES <span>PRO</span></div><span>Independent third-party project · Not affiliated with Deriv.</span><span>© 2026 KINGTRADES</span></footer>
-</main>
-</div>
-<button class="floating-ai" id="floatingAI" aria-label="Open AI assistant">AI<span></span></button>
-<div class="execution-dock"><button id="dockRun">▶ Run</button><div><small>EXECUTION SPEED</small><b>NORMAL SPEED</b></div><span id="dockStatus">Bot is not running · Practice only</span></div>
-<div class="toast" id="uiToast" role="status"></div>
-<script src="/js/app.js" defer></script><script src="/js/modules.js" defer></script><script src="/js/ui.js" defer></script><script src="/js/trading.js" defer></script>
-</body></html>
+<body><div class="app-shell"><aside class="sidebar"><a class="brand" href="/"><span class="brand-mark">K<span>✦</span></span><span class="brand-copy">KINGTRADES<small>PRO TRADING SUITE</small></span></a><div class="sidebar-caption">WORKSPACES</div><nav class="primary-nav" aria-label="Main navigation">
+<a class="nav active" href="/">Dashboard</a><a class="nav" href="/markets.html">Live Markets</a><a class="nav" href="/manual-trader.html">Manual Trader</a><a class="nav" href="/bots.html">Bot Studio</a><a class="nav" href="/free-bots.html">Bot Library</a><a class="nav" href="/analysis.html">Digit Analyser</a><a class="nav" href="/ai-lab.html">AI Lab</a><a class="nav" href="/copy-trader.html">Copy Trader</a><a class="nav" href="/academy.html">Academy</a></nav></aside>
+<main class="main-content" id="overview"><header class="db-topbar"><div><b>KINGTRADES / OVERVIEW</b></div><div class="account-mini"><b id="accountBalance">— USD</b><button class="connect-button" id="connectBtn">Connect Deriv</button></div></header>
+<section class="welcome-banner"><div><div class="welcome-label">TRADING COMMAND CENTRE</div><h1>Dashboard</h1><p>Market status and account connection at a glance.</p></div><div class="welcome-chip"><i id="feedDot"></i><b id="feedLabel">Connecting market data…</b></div></section>
+<section class="quick-section"><div class="section-title"><div><small>OPEN A WORKSPACE</small><h2>Trading tools</h2></div></div><div class="quick-grid">
+<a class="quick-card cyan" href="/markets.html"><b>Live Markets</b><p>Streaming prices and charts</p><strong>Open →</strong></a><a class="quick-card green" href="/manual-trader.html"><b>Manual Trader</b><p>Request quotes and place confirmed demo orders</p><strong>Open →</strong></a><a class="quick-card purple" href="/bots.html"><b>Bot Studio</b><p>Create and test strategy logic</p><strong>Open →</strong></a><a class="quick-card gold" href="/analysis.html"><b>Digit Analyser</b><p>Review recent tick distributions</p><strong>Open →</strong></a></div></section>
+<section class="section-heading"><div><div class="eyebrow">PUBLIC DERIV MARKET FEED</div><h2>Market snapshot</h2></div><span class="section-note" id="quoteTime">Waiting for ticks</span></section>
+<section class="market-layout"><article class="panel chart-panel"><div class="panel-heading"><div><div class="panel-kicker">LIVE PRICE</div><h3 id="selectedMarket">Volatility 10</h3></div><label>MARKET<select id="marketSelect"><option value="R_10">Volatility 10</option><option value="R_25">Volatility 25</option><option value="R_50">Volatility 50</option><option value="R_75">Volatility 75</option><option value="R_100">Volatility 100</option></select></label></div><div class="chart-price-row"><strong id="chartPrice">—</strong><span id="latestQuote">—</span></div><div class="chart-wrap"><canvas id="priceChart"></canvas><div class="chart-empty" id="chartEmpty">Connecting…</div></div><div class="chart-bottom"><span id="tickCount">0 updates</span><span id="lastDigit">Last digit: —</span></div></article><article class="panel watch-panel"><h3>Market watchlist</h3><div class="market-list" id="marketList"><button class="market-row" data-symbol="R_10">Volatility 10</button><button class="market-row" data-symbol="R_25">Volatility 25</button><button class="market-row" data-symbol="R_50">Volatility 50</button><button class="market-row" data-symbol="R_75">Volatility 75</button><button class="market-row" data-symbol="R_100">Volatility 100</button></div><div class="digit-row" id="digitStats">Collecting digit data…</div><p id="insightText">Historical digit data only; not a prediction.</p></article></section>
+<section class="panel" style="margin-top:18px"><div class="panel-kicker">ACCOUNT CONNECTION</div><h3 id="accountState">Not connected</h3><p id="accountValue">Connect Deriv to view authorised account status.</p></section>
+<div hidden><button id="paperStart"></button><span id="paperState"></span><span id="paperResult"></span><input id="paperBarrier" value="5"><input id="paperDuration" value="5"><input id="paperStake" value="1"><select id="paperContract"><option value="over">Over</option></select><input id="balanceInput" value="20"><input id="riskInput" value="5"><span id="riskAmount"></span></div>
+</main></div><script src="/js/app.js" defer></script></body></html>
