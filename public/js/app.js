@@ -299,6 +299,15 @@ function startPaperTest() {
   $("paperStart").textContent = "Test running…";
   $("paperStart").disabled = true;
 }
+window.addEventListener("kingtrades:emergency-stop", () => {
+  if (paperTest) {
+    paperTest = null;
+    $("paperState").textContent = "Stopped · practice test cancelled";
+    $("paperResult").textContent = "Emergency STOP cancelled the active paper test. No real trade was placed.";
+    $("paperStart").disabled = true;
+    $("paperStart").textContent = "Practice stopped";
+  }
+});
 function processPaperTick(item) {
   if (!paperTest) return;
   paperTest.seen++;
