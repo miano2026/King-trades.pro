@@ -79,7 +79,8 @@
   });
 
   $("botPreset").addEventListener("change",()=>{$("presetNote").textContent=presets[$("botPreset").value].note;});
-  $("applyPreset").addEventListener("click",()=>{\n    if(stopped){$("paperResult").textContent="Emergency STOP is ON. Turn it off before starting another practice test.";return;}
+  $("applyPreset").addEventListener("click",()=>{
+    if(stopped){$("paperResult").textContent="Emergency STOP is ON. Turn it off before starting another practice test.";return;}
     const p=presets[$("botPreset").value];
     $("paperContract").value=p.contract;$("paperBarrier").value=p.barrier;
     $("paperDuration").value=p.duration;$("paperStake").value=p.stake;
