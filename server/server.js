@@ -151,8 +151,9 @@ app.post("/api/account/otp", async (req, res) => {
   const { session } = getSession(req);
   if (!session?.accessToken) return res.status(401).json({ error: "Connect your Deriv account first." });
   const accountId = String(req.body?.accountId || "");
-  const owned = (session.accounts || []).some(account => String(account.accountId) === accountId);
-  if (!accountId || !owned) return res.status(403).json({ error: "Choose an account returned by your Deriv authorisation." });
+  const selectedAccount = (session.accounts || []).find(account => String(account.accountId) === accountId);
+  const isDemo = String(selectedAccount?.accountType || "").toLowerCase() === "demo";
+  if (!accountId || !selectedAccount || !isDemo) return res.status(403).json({ error: "Only a Deriv demo account authorised in this session can open a KINGTRADES trading connection." });
   try {
     const response = await fetch("https://api.derivws.com/trading/v1/options/accounts/" + encodeURIComponent(accountId) + "/otp", {
       method: "POST",
